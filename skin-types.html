@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>أنواع البشرة - سنا</title>
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* ══ SANA UNIFIED NAVBAR ══ */
+    .sana-nav {
+      position: fixed; top: 0; left: 0; right: 0; z-index: 999;
+      background: rgba(253,246,240,0.95); backdrop-filter: blur(12px);
+      border-bottom: 1px solid rgba(184,150,110,0.15);
+      box-shadow: 0 2px 20px rgba(61,47,36,0.06);
+    }
+    .sana-nav-inner {
+      max-width: 1100px; margin: 0 auto; padding: 0 24px;
+      height: 64px; display: flex; align-items: center;
+      justify-content: space-between; gap: 20px;
+    }
+    .sana-logo { font-family:'Tajawal',sans-serif; font-weight:700; font-size:26px; color:#b8966e; text-decoration:none; }
+    .sana-nav-links { list-style:none; display:flex; align-items:center; gap:8px; margin:0; padding:0; }
+    .sana-nav-links > li > a { text-decoration:none; color:#5a4535; font-size:15px; font-family:'Tajawal',sans-serif; padding:8px 14px; border-radius:8px; transition:background 0.2s,color 0.2s; display:block; }
+    .sana-nav-links > li > a:hover { background:#f5e6d8; color:#b8966e; }
+    .sana-dropdown { position:relative; }
+    .sana-dropdown-menu { display:none; position:absolute; top:calc(100% + 8px); right:0; background:#fffaf7; border:1px solid rgba(184,150,110,0.2); border-radius:12px; box-shadow:0 8px 30px rgba(61,47,36,0.1); padding:8px; list-style:none; min-width:160px; z-index:100; }
+    .sana-dropdown:hover .sana-dropdown-menu { display:block; }
+.sana-dropdown-menu { transition: opacity 0.2s; }
+.sana-dropdown > a { padding-bottom: 16px !important; }
+    .sana-dropdown-menu li a { display:block; padding:10px 14px; text-decoration:none; color:#5a4535; font-size:14px; font-family:'Tajawal',sans-serif; border-radius:8px; transition:background 0.2s; }
+    .sana-dropdown-menu li a:hover { background:#f5e6d8; color:#b8966e; }
+    .sana-nav-icons { display:flex; align-items:center; gap:4px; }
+    .sana-nav-icons a { width:38px; height:38px; display:flex; align-items:center; justify-content:center; border-radius:10px; color:#5a4535; transition:background 0.2s,color 0.2s; text-decoration:none; }
+    .sana-nav-icons a:hover { background:#f5e6d8; color:#b8966e; }
+    .sana-nav-icons svg { width:20px; height:20px; }
+
+.sana-nav a { color: #5a4535 !important; text-decoration: none !important; }
+.sana-logo { color: #b8966e !important; }
+.sana-dropdown-menu a { color: #5a4535 !important; }
+
+
+.sana-back-wrap { text-align:center; margin:30px auto 50px; }
+.sana-back-btn { display:inline-block; padding:10px 28px; background:#3d2f24; color:#fff !important; border-radius:12px; font-size:14px; text-decoration:none; transition:0.3s; }
+.sana-back-btn:hover { background:#b8966e; }
+
+body { font-family:Arial,sans-serif; background-color:#f3ede7; margin:0; padding:0; padding-top:78px; direction:rtl; }
+h1 { text-align:center; margin:30px 0; color:#6d4c41; }
+.products { display:grid; grid-template-columns:repeat(3,1fr); gap:20px; padding:20px; max-width:1100px; margin:auto; }
+.skin-card { background:#fff; padding:20px; border-radius:12px; box-shadow:0 4px 10px rgba(0,0,0,0.08); text-align:center; transition:0.3s; }
+.skin-card:hover { transform:translateY(-5px); }
+.skin-card h3 { color:#8d6e63; }
+.skin-card p { color:#37221c; font-size:14px; }
+button { background:#845746; color:white; border:none; padding:8px 18px; border-radius:8px; cursor:pointer; font-weight:bold; transition:0.3s; }
+button:hover { background:#9b6c5b; }
+.product-grid { display:none; grid-template-columns:repeat(3,1fr); gap:20px; padding:30px; max-width:1100px; margin:auto; }
+.product-card { background:#fff; padding:15px; border-radius:12px; box-shadow:0 3px 8px rgba(0,0,0,0.08); text-align:center; }
+.product-card img { width:60%; height:200px; background:#e6dcd3; border-radius:8px; margin-bottom:10px; object-fit:contain; }
+.product-card p { margin:5px 0; font-size:14px; color:#512f29; }
+.back-btn { display:block; width:90px; height:45px; margin:20px 0 0 0; padding:10px 20px; background:#6d4c41; }
+.back-btn:hover { background:#96847f; }
+@media(max-width:768px){ .products,.product-grid{ grid-template-columns:repeat(2,1fr); } }
+@media(max-width:480px){ .products,.product-grid{ grid-template-columns:1fr; } }
+
+/* ══ ACCOUNT DROPDOWN ══ */
+.account-dropdown { position:relative; }
+.account-dropdown-menu {
+  display:none;
+  position:absolute;
+  top:calc(100% + 10px);
+  right:0;
+  left:auto;
+  transform:none;
+  background:#fffaf7;
+  border:1px solid rgba(184,150,110,0.2);
+  border-radius:14px;
+  padding:8px;
+  box-shadow:0 12px 35px rgba(61,47,36,0.12);
+  z-index:99999;
+  width:170px;
+}
+.account-dropdown.open .account-dropdown-menu { display:block; }
+.acc-header { padding:10px 12px 8px; border-bottom:1px solid rgba(184,150,110,0.15); margin-bottom:6px; text-align:center; }
+.acc-name { font-size:14px; font-weight:800; color:#3d2f24; }
+.acc-email { font-size:11px; color:#9a8878; margin-top:2px; }
+.acc-edit-btn { display:inline-block; margin-top:6px; font-size:11px; color:#b8966e; background:#f5e6d8; border:none; border-radius:20px; padding:3px 10px; cursor:pointer; font-family:'Tajawal',sans-serif; }
+.acc-item { display:block; padding:10px 20px; border-radius:8px; color:#5a4535; font-size:14px; font-family:'Tajawal',sans-serif; cursor:pointer; transition:background 0.2s; text-decoration:none; background:none; border:none; width:100%; text-align:center; white-space:nowrap; box-sizing:border-box; }
+.acc-item:hover { background:#f5e6d8; color:#b8966e; }
+.acc-item.logout { color:#c0392b; border-top:1px solid rgba(184,150,110,0.15); margin-top:4px; padding-top:10px; }
+.acc-item.logout:hover { background:#fff5f5; }
+.acc-badge { background:#b8966e; color:#fff; font-size:10px; padding:1px 6px; border-radius:20px; margin-right:4px; }
+.acc-panel { display:none; }
+.acc-panel.active { display:block; }
+.acc-panel-title { font-size:12px; font-weight:700; color:#3d2f24; margin-bottom:8px; cursor:pointer; text-align:center; padding:6px; }
+.order-row { background:#fdf6f0; border-radius:8px; padding:8px 10px; margin-bottom:5px; font-size:12px; display:flex; justify-content:space-between; }
+.order-row-name { color:#3d2f24; font-weight:600; }
+.order-row-price { color:#b8966e; font-weight:700; }
+.notif-row { padding:6px 8px; border-bottom:1px solid rgba(184,150,110,0.08); font-size:12px; color:#5a4535; text-align:right; }
+.notif-row:last-child { border:none; }
+.empty-msg { text-align:center; color:#9a8878; font-size:12px; padding:12px 0; }
+.edit-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999999; justify-content:center; align-items:center; }
+.edit-modal.open { display:flex; }
+.edit-box { background:#fffaf7; border-radius:20px; padding:28px; width:90%; max-width:380px; text-align:right; direction:rtl; }
+.edit-box h3 { font-size:18px; font-weight:800; color:#3d2f24; margin-bottom:20px; }
+.edit-field { margin-bottom:14px; }
+.edit-field label { display:block; font-size:12px; color:#9a8878; margin-bottom:6px; font-weight:600; }
+.edit-field input { width:100%; padding:10px 14px; border:1.5px solid #e8cdb5; border-radius:10px; font-family:'Tajawal',sans-serif; font-size:14px; outline:none; box-sizing:border-box; }
+.edit-field input:focus { border-color:#b8966e; }
+.edit-actions { display:flex; gap:10px; margin-top:18px; }
+.edit-save { flex:1; background:#3d2f24; color:#fff; border:none; padding:12px; border-radius:10px; font-family:'Tajawal',sans-serif; font-size:14px; font-weight:700; cursor:pointer; }
+.edit-save:hover { background:#b8966e; }
+.edit-cancel { flex:1; background:#f5e6d8; color:#5a4535; border:none; padding:12px; border-radius:10px; font-family:'Tajawal',sans-serif; font-size:14px; cursor:pointer; }
+
+/* Panels inside dropdown */
+.acc-panel { display:none; padding:4px; }
+.acc-panel.active { display:block; }
+.acc-panel-title { font-size:13px; font-weight:700; color:#3d2f24; margin-bottom:10px; display:flex; align-items:center; gap:6px; cursor:pointer; justify-content:flex-end; }
+.acc-panel-title svg { width:14px; height:14px; stroke:#b8966e; fill:none; }
+.order-row { background:#fdf6f0; border-radius:10px; padding:10px 12px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+.order-row-name { color:#3d2f24; font-weight:600; }
+.order-row-price { color:#b8966e; font-weight:700; }
+.notif-row { padding:8px 0; border-bottom:1px solid rgba(184,150,110,0.08); display:flex; gap:8px; font-size:13px; justify-content:flex-end; }
+.notif-row:last-child { border:none; }
+.ndot { width:8px; height:8px; border-radius:50%; background:#b8966e; flex-shrink:0; margin-top:4px; }
+.ndot.read { background:#e8cdb5; }
+.empty-msg { text-align:center; color:#9a8878; font-size:13px; padding:16px 0; }
+
+</style>
+</head>
+<body>
+<!-- UNIFIED NAVBAR - سنا -->
+<nav class="sana-nav">
+    <div class="sana-nav-inner">
+    <!-- يمين: لوقو + حساب -->
+    <div style="display:flex;align-items:center;gap:6px;">
+      <a href="index.html" class="sana-logo"><img src="logo.png" alt="سنا" style="height:42px;width:42px;object-fit:cover;border-radius:50%;display:block;"/></a>
+      <div class="account-dropdown" id="accountDropdown">
+        <a href="#" onclick="toggleAccount(event)" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#5a4535;transition:0.2s;text-decoration:none;" onmouseover="this.style.background='#f5e6d8'" onmouseout="this.style.background='none'">
+          <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <div class="account-dropdown-menu" id="accountMenu">
+          <div id="guestMenu">
+            <a href="login.html" class="acc-item">تسجيل الدخول</a>
+            <a href="register.html" class="acc-item">إنشاء حساب</a>
+          </div>
+          <div id="userMenu" style="display:none;">
+            <div class="acc-header">
+              <div class="acc-name" id="dropName">—</div>
+              <div class="acc-email" id="dropEmail">—</div>
+              <button class="acc-edit-btn" onclick="openEditModal()">✏️ تحرير</button>
+            </div>
+            <div id="mainPanel" class="acc-panel active">
+              <a class="acc-item" onclick="showPanel('ordersPanel')">طلباتي</a>
+              <a class="acc-item" onclick="showPanel('notifPanel')">التنبيهات <span class="acc-badge">3</span></a>
+              <button class="acc-item logout" onclick="doLogout()">تسجيل الخروج</button>
+            </div>
+            <div id="ordersPanel" class="acc-panel">
+              <div class="acc-panel-title" onclick="showPanel('mainPanel')">&#8594; طلباتي</div>
+              <div id="dropOrders"></div>
+            </div>
+            <div id="notifPanel" class="acc-panel">
+              <div class="acc-panel-title" onclick="showPanel('mainPanel')">&#8594; التنبيهات</div>
+              <div id="dropNotifs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- وسط: روابط -->
+    <ul class="sana-nav-links">
+      <li class="sana-dropdown">
+        <a href="#">الأقسام ▾</a>
+        <ul class="sana-dropdown-menu">
+          <li><a href="skincare.html">العناية بالبشرة</a></li>
+          <li><a href="hair.html">العناية بالشعر</a></li>
+          <li><a href="makeup.html">المكياج</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#why">لماذا سنا؟</a></li>
+      <li><a href="index.html#contact">تواصل معنا</a></li>
+    </ul>
+    <!-- يسار: سلة + بحث -->
+    <div class="sana-nav-icons">
+      <a href="#" title="بحث">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <a href="cart.html" title="السلة" style="position:relative;">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cartBadge" style="display:none;position:absolute;top:-6px;left:-6px;background:#b8966e;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;align-items:center;justify-content:center;font-family:Tajawal,sans-serif;font-weight:bold;">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<h1>حدد نوع بشرتك</h1>
+
+<div class="products">
+  <div class="skin-card"><h3>البشرة الدهنية</h3><p>تميل للمعان وظهور المسام الواسعة.</p><button onclick="showProducts('oily')">عرض المنتجات</button></div>
+  <div class="skin-card"><h3>البشرة الجافة</h3><p>تحتاج إلى ترطيب وعناية لطيفة.</p><button onclick="showProducts('dry')">عرض المنتجات</button></div>
+  <div class="skin-card"><h3>البشرة المختلطة</h3><p>مزيج بين المناطق الدهنية والجافة.</p><button onclick="showProducts('combination')">عرض المنتجات</button></div>
+</div>
+
+<div id="oily" class="product-grid">
+  <div class="product-card"><img src="images2/O1p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">غسول الوجة الرغوي</p><p style="color:#a87a49;font-size:14px;">CeraVe</p><p style="color:#101010;font-size:16px;font-weight:600;">80 ريال</p><button onclick="addToCart('غسول الوجة الرغوي','CeraVe',80,'images2/O1p.jpeg')">+ السلة</button> <a href="products/oily/O1p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/O2p.jpg" width="100" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">غسول ديتوكس بالطين النقي</p><p style="color:#a87a49;font-size:14px;">LOreal Paris</p><p style="color:#101010;font-size:16px;font-weight:600;">27 ريال</p><button onclick="addToCart('غسول ديتوكس بالطين النقي','LOreal Paris',27,'images2/O2p.jpg')">+ السلة</button> <a href="products/oily/O2p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/O3p.jpg" width="100" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">تونر البرقوق الأخضر المنعش</p><p style="color:#a87a49;font-size:14px;">BEAUTY OF JOSEON</p><p style="color:#101010;font-size:16px;font-weight:600;">48 ريال</p><button onclick="addToCart('تونر البرقوق الأخضر','BEAUTY OF JOSEON',48,'images2/O3p.jpg')">+ السلة</button> <a href="products/oily/O3p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/O4p.jpg" width="55" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">جل غسول رغوي إيفاكلار</p><p style="color:#a87a49;font-size:14px;">La Roche-Posay</p><p style="color:#101010;font-size:16px;font-weight:600;">114 ريال</p><button onclick="addToCart('جل غسول رغوي إيفاكلار','La Roche-Posay',114,'images2/O4p.jpg')">+ السلة</button> <a href="products/oily/O4p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/O5p.jpg" width="100" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">غسول زيتي للتحكم في المساس</p><p style="color:#a87a49;font-size:14px;">Anua</p><p style="color:#101010;font-size:16px;font-weight:600;">47 ريال</p><button onclick="addToCart('غسول زيتي للتحكم في المسام','Anua',47,'images2/O5p.jpg')">+ السلة</button> <a href="products/oily/O5p.html"><button>تفاصيل المنتج</button></a></div>
+  <button class="back-btn" onclick="goBack()">رجوع</button>
+</div>
+
+<div id="dry" class="product-grid">
+  <div class="product-card"><img src="images2/D1p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">كريم مرطب جل مائي</p><p style="color:#5a4535;font-size:14px;font-weight:bold;">بحمض الهيالورونيك</p><p style="color:#a87a49;font-size:14px;">ISNtree</p><p style="color:#101010;font-size:16px;font-weight:600;">45 ريال</p><button onclick="addToCart('كريم مرطب جل مائي','ISNtree',45,'images2/D1p.jpeg')">+ السلة</button> <a href="products/dry/D1p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/D2p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">رغوة تنظيف السيكا لتهدئة البشرة</p><p style="color:#a87a49;font-size:14px;">Im SORRY For MY SKIN</p><p style="color:#101010;font-size:16px;font-weight:600;">28 ريال</p><button onclick="addToCart('رغوة تنظيف السيكا','Im SORRY For MY SKIN',28,'images2/D2p.jpeg')">+ السلة</button> <a href="products/dry/D2p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/D3p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">كريم الحلزون 92</p><p style="color:#a87a49;font-size:14px;">COSRX</p><p style="color:#101010;font-size:16px;font-weight:600;">50 ريال</p><button onclick="addToCart('كريم الحلزون 92','COSRX',50,'images2/D3p.jpeg')">+ السلة</button> <a href="products/dry/D3p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/D4p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">جل منظف سينسيبيو</p><p style="color:#a87a49;font-size:14px;">BIODERMA</p><p style="color:#101010;font-size:16px;font-weight:600;">75 ريال</p><button onclick="addToCart('جل منظف سينسيبيو','BIODERMA',75,'images2/D4p.jpeg')">+ السلة</button> <a href="products/dry/D4p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/D5p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">كريم البانثينول 10</p><p style="color:#a87a49;font-size:14px;">AXIS-Y</p><p style="color:#101010;font-size:16px;font-weight:600;">62 ريال</p><button onclick="addToCart('كريم البانثينول 10','AXIS-Y',62,'images2/D5p.jpeg')">+ السلة</button> <a href="products/dry/D5p.html"><button>تفاصيل المنتج</button></a></div>
+  <button class="back-btn" onclick="goBack()">رجوع</button>
+</div>
+
+<div id="combination" class="product-grid">
+  <div class="product-card"><img src="images2/C1p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">رغوة للتنظيف العميق</p><p style="color:#a87a49;font-size:14px;">Anua</p><p style="color:#101010;font-size:16px;font-weight:600;">57 ريال</p><button onclick="addToCart('رغوة للتنظيف العميق','Anua',57,'images2/C1p.jpeg')">+ السلة</button> <a href="products/combination/C1p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/C2p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">غسول يومي بحمض الساليسيليك</p><p style="color:#a87a49;font-size:14px;">COSRX</p><p style="color:#101010;font-size:16px;font-weight:600;">47 ريال</p><button onclick="addToCart('غسول يومي بحمض الساليسيليك','COSRX',47,'images2/C2p.jpeg')">+ السلة</button> <a href="products/combination/C2p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/C3p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">كريم مرطب للبشرة ايفاكلار</p><p style="color:#a87a49;font-size:14px;">La Roche-Posay</p><p style="color:#101010;font-size:16px;font-weight:600;">94 ريال</p><button onclick="addToCart('كريم مرطب للبشرة ايفاكلار','La Roche-Posay',94,'images2/C3p.jpeg')">+ السلة</button> <a href="products/combination/C3p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/C4p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">مقشر وجة للتفتيح</p><p style="color:#a87a49;font-size:14px;">ACURE</p><p style="color:#101010;font-size:16px;font-weight:600;">57 ريال</p><button onclick="addToCart('مقشر وجة للتفتيح','ACURE',57,'images2/C4p.jpeg')">+ السلة</button> <a href="products/combination/C4p.html"><button>تفاصيل المنتج</button></a></div>
+  <div class="product-card"><img src="images2/C5p.jpeg" width="70" height="150" style="border:#a1887f solid;border-radius:10px;"/><p style="color:#5a4535;font-size:16px;font-weight:bold;">غسول رغوي لتنظيف المسام</p><p style="color:#a87a49;font-size:14px;">SKIN1004</p><p style="color:#101010;font-size:16px;font-weight:600;">68 ريال</p><button onclick="addToCart('غسول رغوي لتنظيف المسام','SKIN1004',68,'images2/C5p.jpeg')">+ السلة</button> <a href="products/combination/C5p.html"><button>تفاصيل المنتج</button></a></div>
+  <button class="back-btn" onclick="goBack()">رجوع</button>
+</div>
+
+<div class="sana-back-wrap"><a href="skincare.html" class="sana-back-btn">← العودة لصفحة البشرة</a></div>
+
+<script>
+function showProducts(type){document.querySelector('.products').style.display='none';document.querySelectorAll('.product-grid').forEach(s=>s.style.display='none');document.getElementById(type).style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
+function goBack(){document.querySelectorAll('.product-grid').forEach(s=>s.style.display='none');document.querySelector('.products').style.display='grid';window.scrollTo({top:0,behavior:'smooth'});}
+</script>
+
+<script>
+function getCart(){return JSON.parse(localStorage.getItem("sana_cart")||"[]");}
+function saveCart(c){localStorage.setItem("sana_cart",JSON.stringify(c));updateBadge();}
+function addToCart(name,brand,price,img){
+  const c=getCart(),f=c.find(i=>i.name===name);
+  if(f)f.qty++;else c.push({name,brand,price:parseFloat(price),img,qty:1});
+  saveCart(c);showToast(name);
+}
+function updateBadge(){
+  const total=getCart().reduce((s,i)=>s+i.qty,0);
+  const b=document.getElementById("cartBadge");
+  if(b){b.textContent=total;b.style.display=total>0?"flex":"none";}
+}
+function showToast(name){
+  let t=document.getElementById("sanaToast");
+  if(!t){t=document.createElement("div");t.id="sanaToast";
+    t.style.cssText="position:fixed;bottom:30px;left:50%;transform:translateX(-50%);background:#3d2f24;color:#fff;padding:12px 24px;border-radius:25px;font-family:'Tajawal',sans-serif;font-size:14px;z-index:9999;transition:opacity 0.3s;";
+    document.body.appendChild(t);}
+  t.textContent="تمت الإضافة: "+name+" ✅";
+  t.style.opacity="1";clearTimeout(t._t);
+  t._t=setTimeout(()=>t.style.opacity="0",2500);
+}
+document.addEventListener("DOMContentLoaded",updateBadge);
+</script>
+<script>
+// ══ ACCOUNT DROPDOWN ══
+function toggleAccount(e){
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById('accountDropdown').classList.toggle('open');
+}
+document.addEventListener('click', function(e){
+  const d = document.getElementById('accountDropdown');
+  if(d && !d.contains(e.target)) d.classList.remove('open');
+  const em = document.getElementById('editModal');
+  if(em && em.classList.contains('open') && !em.querySelector('.edit-box').contains(e.target)) em.classList.remove('open');
+});
+function showPanel(id){
+  document.querySelectorAll('.acc-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function doLogout(){
+  localStorage.removeItem('sana_loggedIn');
+  window.location.reload();
+}
+function openEditModal(){
+  const user = JSON.parse(localStorage.getItem('sana_loggedIn')||'null');
+  if(!user) return;
+  document.getElementById('editName').value = user.name;
+  document.getElementById('editEmail').value = user.email;
+  document.getElementById('editModal').classList.add('open');
+  document.getElementById('accountDropdown').classList.remove('open');
+}
+function saveEdit(){
+  const user = JSON.parse(localStorage.getItem('sana_loggedIn')||'null');
+  if(!user) return;
+  const newName = document.getElementById('editName').value.trim();
+  const newEmail = document.getElementById('editEmail').value.trim();
+  if(!newName || !newEmail){ alert('يرجى تعبئة جميع الحقول'); return; }
+  user.name = newName;
+  user.email = newEmail;
+  localStorage.setItem('sana_loggedIn', JSON.stringify(user));
+  // تحديث في قائمة المستخدمين
+  const users = JSON.parse(localStorage.getItem('sana_users')||'[]');
+  const idx = users.findIndex(u=>u.email===user.email);
+  if(idx>-1){ users[idx]=user; localStorage.setItem('sana_users',JSON.stringify(users)); }
+  document.getElementById('editModal').classList.remove('open');
+  loadAccountDrop();
+}
+function loadAccountDrop(){
+  const user = JSON.parse(localStorage.getItem('sana_loggedIn')||'null');
+  if(user){
+    document.getElementById('guestMenu').style.display='none';
+    document.getElementById('userMenu').style.display='block';
+    document.getElementById('dropName').textContent = user.name;
+    document.getElementById('dropEmail').textContent = user.email;
+    const orders = JSON.parse(localStorage.getItem('sana_orders')||'[]');
+    const el = document.getElementById('dropOrders');
+    if(el){
+      if(orders.length===0){
+        el.innerHTML='<div class="empty-msg">لا توجد طلبات بعد 🛍</div>';
+      } else {
+        const statusIcon = ['🟡','🔵','🟢'];
+        const statusText = ['قيد المعالجة','تم الشحن','تم التوصيل'];
+        el.innerHTML = orders.slice(0,3).map((o,i)=>`
+          <div class="order-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+            <div style="display:flex;justify-content:space-between;width:100%;">
+              <div class="order-row-name">${o.name}</div>
+              <div class="order-row-price">${o.total} ريال</div>
+            </div>
+            <div style="font-size:11px;color:#9a8878;">${o.date} &nbsp;|&nbsp; ✦ قيد المعالجة</div>
+          </div>`).join('');
+      }
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', loadAccountDrop);
+</script>
+</body>
+</html>

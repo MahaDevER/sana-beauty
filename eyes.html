@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>سنا بيوتي | ميكب العيون</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;700&display=swap" rel="stylesheet">
+
+<style>
+body{
+  margin:0;
+  background:#fdf6f0;
+  font-family:'Cairo', sans-serif;
+}
+
+.top-bar{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:15px 20px;
+  background:#fffaf7;
+  border-bottom:2px solid #e8cdb5;
+}
+
+.top-bar button{
+  background:none;
+  border:none;
+  font-size:20px;
+  cursor:pointer;
+  color:#5a4535;
+}
+
+.cart-count{
+  background:#b8966e;
+  color:#fff;
+  border-radius:50%;
+  padding:4px 8px;
+  font-size:12px;
+  margin-right:5px;
+}
+
+.header-title{
+  text-align:center;
+  padding:20px 0 0 0;
+}
+
+.header-title h1{
+  margin:0;
+  color:#5a4535;
+  font-size:32px;
+}
+
+.header-title p{
+  margin:5px 0 15px 0;
+  color:#9a8878;
+  font-size:16px;
+}
+
+.section-title{
+  text-align:center;
+  color:#5a4535;
+  margin:20px 0;
+  font-size:24px;
+}
+
+.products{
+  display:grid;
+  grid-template-columns:repeat(2, 1fr);
+  gap:20px;
+  padding:20px;
+}
+
+.card{
+  background:#fffaf7;
+  border-radius:25px;
+  padding:20px;
+  text-align:center;
+  position:relative;
+  box-shadow:0 4px 20px rgba(0,0,0,0.05);
+}
+
+.badge{
+  position:absolute;
+  top:10px;
+  left:10px;
+  background:#d4b896;
+  color:#fff;
+  padding:5px 10px;
+  border-radius:20px;
+  font-size:11px;
+}
+
+.favorite{
+  position:absolute;
+  top:10px;
+  right:10px;
+  font-size:18px;
+  color:#9a8878;
+  cursor:pointer;
+}
+
+.card img{
+  width:70%;
+  height:150px;
+  object-fit:contain;
+  margin:10px auto;
+}
+
+.product-ar{
+  color:#5a4535;
+  font-size:16px;
+  font-weight:700;
+}
+
+.product-en{
+  color:#9a8878;
+  font-size:12px;
+  margin-bottom:6px;
+}
+
+.price{
+  color:#b8966e;
+  font-weight:bold;
+  font-size:16px;
+}
+
+.stars{
+  color:#f5b301;
+  font-size:14px;
+  margin:4px 0;
+}
+
+.details{
+  font-size:12px;
+  color:#7a6b5c;
+  margin-bottom:10px;
+  line-height:1.5;
+}
+
+.buttons{
+  display:flex;
+  flex-direction:column;
+  gap:6px;
+}
+
+.add-btn{
+  background:#b8966e;
+  color:#fff;
+  border:none;
+  padding:8px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+.quick-btn{
+  background:transparent;
+  border:2px solid #b8966e;
+  color:#b8966e;
+  padding:7px;
+  border-radius:20px;
+  cursor:pointer;
+  font-size:13px;
+}
+
+footer{
+  background:#3d2f24;
+  color:#d4b896;
+  text-align:center;
+  padding:15px;
+  margin-top:30px;
+}
+</style>
+</head>
+
+<body>
+
+<div class="top-bar">
+  <button onclick="history.back()">←</button>
+  <div>🛒 <span class="cart-count" id="cart">0</span></div>
+</div>
+
+<div class="header-title">
+  <h1>سنا بيوتي</h1>
+  <p>إطلالة تليق بكِ ✨</p>
+</div>
+
+<h2 class="section-title">ميكب العيون</h2>
+
+<section class="products">
+
+<!-- MAC Palette -->
+<div class="card">
+<div class="badge">الأكثر مبيعاً</div>
+<div class="favorite" onclick="toggleFav(this)">♡</div>
+<img src="images/mac_palette.jpg">
+<div class="product-ar">لوحة ظلال آرت لايبراري</div>
+<div class="product-en">MAC Art Library Eyeshadow Palette</div>
+<div class="price">280 ر.س</div>
+<div class="stars">★★★★★ (4.9)</div>
+<div class="details">ألوان احترافية بثبات طويل ومزج سهل.</div>
+<div class="buttons">
+<button class="add-btn" onclick="addToCart()">أضف للسلة</button>
+<button class="quick-btn">تفاصيل المنتج</button>
+</div>
+</div>
+
+<!-- Charlotte -->
+<div class="card">
+<div class="badge">الأكثر مبيعاً</div>
+<div class="favorite" onclick="toggleFav(this)">♡</div>
+<img src="images/charlotte_mascara.jpg">
+<div class="product-ar">ماسكارا بيلو توك</div>
+<div class="product-en">Charlotte Tilbury Pillow Talk Mascara</div>
+<div class="price">190 ر.س</div>
+<div class="stars">★★★★★ (4.8)</div>
+<div class="details">تكثيف وتطويل بدون تكتل.</div>
+<div class="buttons">
+<button class="add-btn" onclick="addToCart()">أضف للسلة</button>
+<button class="quick-btn">تفاصيل المنتج</button>
+</div>
+</div>
+
+<!-- Maybelline -->
+<div class="card">
+<div class="badge">الأكثر مبيعاً</div>
+<div class="favorite" onclick="toggleFav(this)">♡</div>
+<img src="images/maybelline_mascara.jpg">
+<div class="product-ar">ماسكارا لاش سنسيشنال</div>
+<div class="product-en">Maybelline Lash Sensational Mascara</div>
+<div class="price">55 ر.س</div>
+<div class="stars">★★★★☆ (4.6)</div>
+<div class="details">مظهر كثيف وطبيعي طوال اليوم.</div>
+<div class="buttons">
+<button class="add-btn" onclick="addToCart()">أضف للسلة</button>
+<button class="quick-btn">تفاصيل المنتج</button>
+</div>
+</div>
+
+<!-- NARS -->
+<div class="card">
+<div class="favorite" onclick="toggleFav(this)">♡</div>
+<img src="images/nars_palette.jpg">
+<div class="product-ar">لوحة فواياجور للعيون</div>
+<div class="product-en">NARS Voyageur Eyeshadow Palette</div>
+<div class="price">210 ر.س</div>
+<div class="stars">★★★★☆ (4.5)</div>
+<div class="details">درجات ناعمة مثالية للإطلالات الهادئة.</div>
+<div class="buttons">
+<button class="add-btn" onclick="addToCart()">أضف للسلة</button>
+<button class="quick-btn">تفاصيل المنتج</button>
+</div>
+</div>
+
+<!-- Fenty -->
+<div class="card">
+<div class="favorite" onclick="toggleFav(this)">♡</div>
+<img src="images/fenty_eyeliner.jpg">
+<div class="product-ar">آيلاينر فلايلاينر السائل</div>
+<div class="product-en">Fenty Beauty Flyliner Liquid Eyeliner</div>
+<div class="price">145 ر.س</div>
+<div class="stars">★★★★★ (4.7)</div>
+<div class="details">ثبات عالي ورسم دقيق وسهل.</div>
+<div class="buttons">
+<button class="add-btn" onclick="addToCart()">أضف للسلة</button>
+<button class="quick-btn">تفاصيل المنتج</button>
+</div>
+</div>
+
+<!-- MAC Liner -->
+<div class="card">
+<div class="favorite" onclick="toggleFav(this)">♡</div>
+<img src="images/mac_liner.jpg">
+<div class="product-ar">آيلاينر ليكويدلاست 24 ساعة</div>
+<div class="product-en">MAC Liquidlast 24-Hour Eyeliner</div>
+<div class="price">110 ر.س</div>
+<div class="stars">★★★★☆ (4.4)</div>
+<div class="details">مقاوم للماء بثبات يدوم 24 ساعة.</div>
+<div class="buttons">
+<button class="add-btn" onclick="addToCart()">أضف للسلة</button>
+<button class="quick-btn">تفاصيل المنتج</button>
+</div>
+</div>
+
+</section>
+
+<footer>
+سنا بيوتي ©️ 2026
+</footer>
+
+<script>
+let count = 0;
+function addToCart(){
+count++;
+document.getElementById("cart").innerText = count;
+}
+function toggleFav(el){
+el.innerText = el.innerText === "♡" ? "♥️" : "♡";
+}
+</script>
+
+</body>
+</html>

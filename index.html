@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>متجر الشعر المطور</title>
+<style>
+body { margin:0; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; background:#f5efe9; color:#6d4c41; }
+h2 { text-align:center; padding:30px 20px 10px; font-size:28px; font-weight:700; }
+
+/* أيقونة السلة */
+#cartCounter { position:fixed; top:20px; left:20px; font-size:28px; cursor:pointer; z-index:200; }
+#cartCounter span { position:absolute; top:-10px; left:18px; background:#a1887f; color:#fff; padding:2px 6px; border-radius:50%; font-size:12px; font-weight:bold; }
+
+/* رسالة الإشعار العلوي */
+#message { 
+    display:none; 
+    position:fixed; 
+    top:20px; 
+    left:50%; 
+    transform:translateX(-50%); 
+    background:#6d4c41; 
+    color:#fff; 
+    padding:12px 25px; 
+    border-radius:30px; 
+    z-index:1000; 
+    box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    font-weight: bold;
+    animation: slideDown 0.4s ease-out;
+}
+
+@keyframes slideDown {
+    from { top: -50px; opacity: 0; }
+    to { top: 20px; opacity: 1; }
+}
+
+.cards { display:flex; flex-direction:column; align-items:center; gap:40px; padding:20px; }
+.card { background:#ffffff; width:90%; max-width:600px; padding:20px; border-radius:20px; box-shadow:0 6px 20px rgba(0,0,0,0.08); text-align:center; }
+.card h3 { margin-bottom:10px; font-size:22px; font-weight:700; }
+.card p { font-size:14px; margin-bottom:20px; line-height:1.6; }
+
+button { background:#a1887f; border:none; padding:10px 20px; border-radius:12px; color:#fff; font-size:14px; cursor:pointer; transition: background 0.3s, transform 0.2s; font-family:'Segoe UI',Tahoma,Geneva,Verdana,sans-serif; }
+button:hover { background:#8d6e63; transform:scale(1.05); }
+
+.products-full { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:#fdf6f0; overflow-y:auto; z-index:100; padding:30px 20px; }
+.back-btn { margin-bottom:20px; }
+.product-grid { display:grid; grid-template-columns:repeat(auto-fill,minmax(150px,1fr)); gap:20px; margin-top:20px; }
+.product-item { background:#fff2e6; border-radius:12px; padding:10px; text-align:center; box-shadow:0 4px 12px rgba(0,0,0,0.05); opacity:0; transform:translateY(20px); transition: transform 0.3s, opacity 0.5s; cursor:pointer; }
+.product-item.show { opacity:1; transform:translateY(0); }
+.product-item img { width:100%; height:130px; object-fit:cover; border-radius:10px; }
+
+.product-item p { margin:5px 0; font-size: 13px; font-weight: bold; }
+.product-item .price { font-weight:bold; color:#6d4c41; margin:5px 0; }
+.product-item .stars { color:#ff9800; font-size:14px; }
+
+.modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.6); justify-content:center; align-items:center; z-index:300; }
+.modal-content { background:#fff2e6; border-radius:15px; padding:20px; max-width:400px; width:90%; text-align:center; position:relative; animation:fadeIn 0.3s ease-out; }
+.modal-content img { width:100%; border-radius:10px; margin-bottom:10px; }
+.modal-content .close { position:absolute; top:10px; right:15px; cursor:pointer; font-weight:bold; font-size:20px; color:#6d4c41; }
+
+@keyframes fadeIn { from{opacity:0} to{opacity:1} }
+
+table { width:95%; max-width:800px; margin:20px auto; border-collapse: collapse; background:#fff; border-radius:15px; overflow:hidden; box-shadow:0 6px 20px rgba(0,0,0,0.08); }
+th,td { padding:12px 15px; text-align:center; }
+th { background:#a1887f; color:#fff; font-weight:700; }
+tr:nth-child(even) { background:#fdf6f0; }
+img.cart-img { width:60px; height:60px; object-fit:cover; border-radius:8px; }
+#total { text-align:center; font-weight:bold; font-size:18px; margin: 20px 0; }
+#checkout { display:block; margin:20px auto; padding:12px 25px; font-size:16px; }
+</style>
+</head>
+<body>
+
+<div id="cartCounter" onclick="showCartPage()">🛒<span id="cartNumber">0</span></div>
+<div id="message"></div>
+<audio id="cartSound" src="https://www.soundjay.com/buttons/sounds/button-16.mp3"></audio>
+
+<h2>قسم الشعر</h2>
+<div class="cards">
+  <div class="card">
+    <h3>زيوت وكريمات</h3>
+    <p>منتجات تغذية وترطيب لتعزيز صحة ولمعان الشعر.</p>
+    <button onclick="showProductsFull('oilsProductsFull')">عرض المنتجات
+    </button>
+  </div>
+  <div class="card">
+    <h3>شامبو وبلسم</h3>
+    <p>تنظيف لطيف وعناية يومية لجميع أنواع الشعر.</p>
+    <button onclick="showProductsFull('shampooProductsFull')">عرض المنتجات</button>
+  </div>
+  <div class="card">
+    <h3>معالجات الشعر</h3>
+    <p>حلول متقدمة لتقوية الشعر وعلاج التلف والتقصف.</p>
+    <button onclick="showProductsFull('treatmentProductsFull')">عرض المنتجات</button>
+  </div>
+</div>
+
+<div id="oilsProductsFull" class="products-full">
+  <button class="back-btn" onclick="closeProductsFull('oilsProductsFull')">عودة للأقسام</button>
+  <h2>زيوت وكريمات</h2>
+  <div class="product-grid">
+    <div class="product-item" onclick="openModal(this)" data-name="زيت الأرغان النقي | Pure Argan Oil" data-desc="يعالج تقصف الشعر ويمنحه لمعان طبيعي." data-price="35" data-img="https://i.imgur.com/0bX5n0x.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+      <img src="698f6c6e-91e7-478d-af20-dd979b36a2a5.jpeg">
+      <p>زيت الأرغان | Argan Oil</p>
+      <p class="size">الحجم: 100 مل</p>
+      <p class="price">35 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="كريم الترطيب العميق | Moisturizing Cream" data-desc="يرطب الشعر بعمق ويمنحه نعومة ولمعان." data-price="25" data-img="https://i.imgur.com/QX7pD1g.jpg" data-stars="⭐️⭐️⭐️⭐️⭐️">
+      <img src="d38155b7-5ded-4503-b11e-d1f3afaa376e.jpeg">
+      <p>كريم الترطيب | Hair Cream</p>
+      <p class="size">الحجم: 300 مل</p>
+      <p class="price">25 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="زيت جوز الهند العضوي | Coconut Oil" data-desc="يغذي فروة الرأس ويقوي الشعر من الجذور." data-price="30" data-img="https://i.imgur.com/2QYwzXK.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+      <img src="bc4fcdb0-2bb8-4331-832f-29a0df63a367.jpeg">
+      <p>زيت جوز الهند | Coconut Oil</p>
+      <p class="size">الحجم: 250 مل</p>
+      <p class="price">30 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="زيت اللوز الحلو | Almond Oil" data-desc="يعمل على تطويل الشعر وزيادة كثافته." data-price="28" data-img="https://i.imgur.com/0bX5n0x.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="fb028cb9-a79b-41e6-9633-3224608583ca.jpeg">
+        <p>زيت اللوز | Almond Oil</p>
+        <p class="size">الحجم: 150 مل</p>
+        <p class="price">28 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="زيت الجوجوبا الذهبي | Jojoba Oil" data-desc="يعزز نمو الشعر ويحميه من الجفاف." data-price="42" data-img="https://i.imgur.com/2QYwzXK.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="88c0e87a-7259-4d06-957a-b06aae9ae23e.jpeg">
+        <p>زيت الجوجوبا | Jojoba Oil</p>
+        <p class="size">الحجم: 100 مل</p>
+        <p class="price">42 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="كريم زبدة الشيا | Shea Butter Cream" data-desc="تغذية مكثفة للشعر المجهد." data-price="45" data-img="https://i.imgur.com/QX7pD1g.jpg" data-stars="⭐️⭐️⭐️⭐️⭐️">
+        <img src="4bd2d631-0706-4523-bfef-b679301c0b0a.jpeg">
+        <p>كريم الشيا | Shea Cream</p>
+        <p class="size">الحجم: 350 مل</p>
+        <p class="price">45 ريال</p>
+    </div>
+  </div>
+</div>
+
+<div id="shampooProductsFull" class="products-full">
+  <button class="back-btn" onclick="closeProductsFull('shampooProductsFull')">عودة للأقسام</button>
+  <h2>شامبو وبلسم</h2>
+  <div class="product-grid">
+    <div class="product-item" onclick="openModal(this)" data-name="شامبو الاستخدام اليومي | Daily Shampoo" data-desc="ينظف الشعر بلطف وييحافظ على ترطيبه الطبيعي." data-price="30" data-img="https://i.imgur.com/d9I9f6k.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+      <img src="0dc65a85-f15e-4ffc-871b-7faca1a746f3.jpeg">
+      <p>شامبو يومي | Shampoo</p>
+      <p class="size">الحجم: 400 مل</p>
+      <p class="price">30 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="بلسم الكيراتين المطور | Keratin Conditioner" data-desc="يمنح الشعر نعومة فائقة ويسهل التمشيط." data-price="35" data-img="https://i.imgur.com/d9I9f6k.jpg" data-stars="⭐️⭐️⭐️⭐️⭐️">
+        <img src="178e5215-73c6-4e1c-a132-49bf7a40f7ab.jpeg">
+        <p>بلسم الكيراتين | Conditioner</p>
+        <p class="size">الحجم: 400 مل</p>
+        <p class="price">35 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="شامبو ضد القشرة | Anti-Dandruff" data-desc="علاج فعال للقشرة وتهدئة فروة الرأس." data-price="45" data-img="https://i.imgur.com/d9I9f6k.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="961833c4-1796-466f-9f45-5039735bc0c0.jpeg">
+        <p>شامبو القشرة | Anti-Dandruff</p>
+        <p class="size">الحجم: 300 مل</p>
+        <p class="price">45 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="بلسم الأرغان المغربي | Argan Conditioner" data-desc="ترطيب عميق بعد كل غسلة." data-price="38" data-img="https://i.imgur.com/d9I9f6k.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="863a2499-58f0-4afc-938a-29ff237b1bd1.jpeg">
+        <p>بلسم الأرغان | Argan Conditioner</p>
+        <p class="size">الحجم: 350 مل</p>
+        <p class="price">38 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="شامبو طبيعي عضوي | Organic Shampoo" data-desc="خالي من السلفات لغسيل لطيف." data-price="50" data-img="https://i.imgur.com/d9I9f6k.jpg" data-stars="⭐️⭐️⭐️⭐️⭐️">
+        <img src="233caea4-430f-417a-a6ed-50172d1f86b4.jpeg">
+        <p>شامبو طبيعي | Organic Shampoo</p>
+        <p class="size">الحجم: 500 مل</p>
+        <p class="price">50 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="منظف الفروة العميق | Scalp Detox" data-desc="ينظف بعمق ويزيل الترسبات." data-price="40" data-img="https://i.imgur.com/d9I9f6k.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="47d8fa3a-b8cc-4045-b718-89b63d023eff.jpeg">
+        <p>منظف الفروة | Scalp Detox</p>
+        <p class="size">الحجم: 200 مل</p>
+        <p class="price">40 ريال</p>
+    </div>
+  </div>
+</div>
+
+<div id="treatmentProductsFull" class="products-full">
+  <button class="back-btn" onclick="closeProductsFull('treatmentProductsFull')">عودة للأقسام</button>
+  <h2>معالجات الشعر</h2>
+  <div class="product-grid">
+    <div class="product-item" onclick="openModal(this)" data-name="سيروم التقوية المركز | Strength Serum" data-desc="يقوي بصيلات الشعر ويقلل التساقط." data-price="40" data-img="https://i.imgur.com/3AaNqS0.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+      <img src="e0096db4-1f9f-432d-869a-560aa1d65354.jpeg">
+      <p>سيروم التقوية | Strength Serum</p>
+      <p class="size">الحجم: 50 مل</p>
+      <p class="price">40 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="ماسك الترطيب المائي | Hydra Mask" data-desc="ماسك مكثف للشعر التالف والمصبوغ." data-price="55" data-img="https://i.imgur.com/3AaNqS0.jpg" data-stars="⭐️⭐️⭐️⭐️⭐️">
+        <img src="744bfbcc-b678-49cd-820e-e0ddff12bfa7.jpeg">
+        <p>ماسك الترطيب | Hydra Mask</p>
+        <p class="size">الحجم: 300 مل</p>
+        <p class="price">55 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="أمبولات الكولاجين | Collagen Vials" data-desc="تساعد على استعادة حيوية الشعر المجهد." data-price="90" data-img="https://i.imgur.com/3AaNqS0.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="89319abb-7e1f-4174-9777-0999defbdade.jpeg">
+        <p>أمبولات كولاجين | Collagen Vials</p>
+        <p class="size">الحجم: 10 أمبولات × 15 مل</p>
+        <p class="price">90 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="بخاخ الحماية من الحرارة | Heat Protect" data-desc="يحمي الشعر من حرارة السيشوار." data-price="48" data-img="https://i.imgur.com/3AaNqS0.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="f12c7cd2-81c5-42a4-83fc-c4054091845c.jpeg">
+        <p>بخاخ الحماية | Heat Protect</p>
+        <p class="size">الحجم: 150 مل</p>
+        <p class="price">48 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="معالج أطراف الشعر | Split End Repair" data-desc="يصلح التقصف بشكل فوري." data-price="60" data-img="https://i.imgur.com/3AaNqS0.jpg" data-stars="⭐️⭐️⭐️⭐️⭐️">
+        <img src="d307e2fa-2be6-44b8-b7c0-ae4aa6a8b7bb.jpeg">
+        <p>معالج الأطراف | Split End Fix</p>
+        <p class="size">الحجم: 75 مل</p>
+        <p class="price">60 ريال</p>
+    </div>
+    <div class="product-item" onclick="openModal(this)" data-name="مقوي الفروة النشط | Scalp Booster" data-desc="ينشط الدورة الدموية في الرأس." data-price="75" data-img="https://i.imgur.com/3AaNqS0.jpg" data-stars="⭐️⭐️⭐️⭐️☆">
+        <img src="61f57d46-7ce8-49c0-8e6e-09890e9f784e.jpeg">
+        <p>مقوي الفروة | Scalp Booster</p>
+        <p class="size">الحجم: 100 مل</p>
+        <p class="price">75 ريال</p>
+    </div>
+  </div>
+</div>
+
+<div id="modal" class="modal">
+  <div class="modal-content">
+    <span class="close" onclick="closeModal()">&times;</span>
+    <img id="modalImg">
+    <h3 id="modalName"></h3>
+    <p id="modalDesc"></p>
+    <p id="modalPrice" style="font-weight: bold;"></p>
+    <p id="modalStars"></p>
+    <button id="modalAdd">أضف للسلة</button>
+    <button onclick="showCartPage()" style="background: #6d4c41;">عرض السلة</button>
+  </div>
+</div>
+
+<div id="cartPage" class="products-full">
+  <button class="back-btn" onclick="closeCartPage()">عودة للأقسام</button>
+  <h2>سلة التسوق</h2>
+  <div style="overflow-x:auto;">
+    <table id="cartTable">
+      <tr>
+        <th>المنتج</th><th>الصورة</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th><th>حذف</th>
+      </tr>
+    </table>
+  </div>
+  <p id="total">المجموع الكلي: 0 ريال</p>
+  <button id="checkout">إتمام الشراء</button>
+</div>
+
+<script>
+let cartCount = 0;
+let cartItems = [];
+
+function showProductsFull(id){ 
+  document.getElementById(id).style.display='block'; 
+  window.scrollTo(0,0); 
+  fadeInProducts(id);
+}
+
+function closeProductsFull(id){ 
+  document.getElementById(id).style.display='none'; 
+}
+
+function fadeInProducts(gridId){
+  const items = document.querySelectorAll(`#${gridId} .product-item`);
+  items.forEach((item, i) => { 
+    item.classList.remove('show'); 
+    setTimeout(() => { item.classList.add('show'); }, i * 150); 
+  });
+}
+
+function openModal(item) {
+    const modal = document.getElementById('modal');
+    document.getElementById('modalImg').src = item.getAttribute('data-img');
+    document.getElementById('modalName').textContent = item.getAttribute('data-name');
+    document.getElementById('modalDesc').textContent = item.getAttribute('data-desc');
+    document.getElementById('modalPrice').textContent = item.querySelector('.price').textContent;
+    document.getElementById('modalStars').textContent = item.getAttribute('data-stars');
+    
+    document.getElementById('modalAdd').onclick = function() {
+        addToCartEffect(this, item.getAttribute('data-name'), parseInt(item.getAttribute('data-price')), item.getAttribute('data-img'));
+    };
+    modal.style.display = 'flex';
+}
+
+function closeModal(){ 
+  document.getElementById('modal').style.display = 'none'; 
+}
+
+function addToCartEffect(btn, name, price, img){
+  let found = cartItems.find(i => i.name === name);
+  if(found) found.qty++; else cartItems.push({name: name, price: price, img: img, qty: 1});
+  
+  cartCount++;
+  document.getElementById('cartNumber').textContent = cartCount;
+  
+  btn.style.background = "#ff7043";
+  setTimeout(() => { btn.style.background = "#a1887f"; }, 300);
+  
+  const cartIcon = document.getElementById('cartCounter'); 
+  cartIcon.style.transform = "scale(1.2)";
+  setTimeout(() => { cartIcon.style.transform = "scale(1)"; }, 200);
+  
+  const msg = document.getElementById('message'); 
+  msg.innerText = "تم إضافة " + name + " للسلة ✅";
+  msg.style.display = 'block';
+  setTimeout(() => { msg.style.display = 'none'; }, 2000);
+  
+  document.getElementById('cartSound').play().catch(e => console.log("Audio play blocked"));
+}
+
+function showCartPage(){ 
+  document.getElementById('cartPage').style.display = 'block'; 
+  closeModal(); 
+  renderCart(); 
+  window.scrollTo(0,0);
+}
+
+function closeCartPage(){ 
+  document.getElementById('cartPage').style.display = 'none'; 
+}
+
+function renderCart(){
+  const table = document.getElementById('cartTable');
+  table.innerHTML = `<tr><th>المنتج</th><th>الصورة</th><th>السعر</th><th>الكمية</th><th>الإجمالي</th><th>حذف</th></tr>`;
+  let total = 0;
+  cartItems.forEach((item, index) => {
+    let itemTotal = item.price * item.qty;
+    total += itemTotal;
+    let row = document.createElement('tr');
+    row.innerHTML = `
+      <td>${item.name}</td>
+      <td><img class="cart-img" src="${item.img}"></td>
+      <td>${item.price} ريال</td>
+      <td>
+        <button onclick="decreaseQty(${index})">-</button>
+        ${item.qty}
+        <button onclick="increaseQty(${index})">+</button>
+      </td>
+      <td>${itemTotal} ريال</td>
+      <td><button onclick="removeItem(${index})">حذف</button></td>
+    `;
+    table.appendChild(row);
+  });
+  document.getElementById('total').textContent = `المجموع الكلي: ${total} ريال`;
+}
+
+function increaseQty(i){ cartItems[i].qty++; cartCount++; updateUI(); }
+function decreaseQty(i){ if(cartItems[i].qty > 1){ cartItems[i].qty--; cartCount--; updateUI(); } }
+function removeItem(i){ cartCount -= cartItems[i].qty; cartItems.splice(i,1); updateUI(); }
+
+function updateUI() {
+    document.getElementById('cartNumber').textContent = cartCount;
+    renderCart();
+}
+
+document.getElementById('checkout').onclick = () => { 
+  if(cartItems.length === 0) return alert("السلة فارغة!");
+  alert("تمت عملية الشراء بنجاح!"); 
+  cartItems = []; cartCount = 0; 
+  document.getElementById('cartNumber').textContent = cartCount; 
+  renderCart(); 
+  closeCartPage();
+};
+
+window.onclick = function(event) {
+  if (event.target == document.getElementById('modal')) closeModal();
+}
+</script>
+</body>
+</html>

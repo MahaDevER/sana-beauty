@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج</title>
+    <style>
+        body { margin:0; font-family:"Cairo",sans-serif; background:linear-gradient(to bottom,#e9ded5,#d8c6b8); display:flex; justify-content:center; align-items:center; height:100vh; }
+        .product-container { background:#f3ebe5; width:420px; border-radius:30px; padding:30px 20px; text-align:center; box-shadow:0 15px 40px rgba(0,0,0,0.08); }
+        .image-box { width:100%; height:250px; border:3px solid #b89c8a; border-radius:22px; margin-bottom:20px; display:flex; align-items:center; justify-content:center; overflow:hidden; transition:0.4s ease; background:#fff; }
+        .image-box:hover { border-color:#8c6a58; }
+        .image-box img { width:75%; height:75%; object-fit:contain; transition:0.4s ease; }
+        .image-box:hover img { transform:scale(1.08); }
+        h2 { font-size:22px; color:#5e463a; margin-bottom:10px; }
+        .brand { color:#8c7b70; font-size:14px; margin-bottom:10px; }
+        .price { font-size:22px; font-weight:bold; color:#000; margin-bottom:15px; }
+        .rating { margin-bottom:15px; font-size:18px; color:#f4b400; }
+        .description { font-size:14px; color:#6e5c52; line-height:1.8; margin-bottom:25px; }
+        button { background:#8d6e63; color:white; border:none; padding:14px 30px; border-radius:25px; font-size:16px; cursor:pointer; transition:0.3s; }
+        button:hover { background:#6d4c41; }
+        .back-btn { position:fixed; bottom:30px; right:30px; background:#7a5746; color:#fff; padding:15px 35px; border-radius:18px; text-decoration:none; font-weight:700; box-shadow:0 10px 25px rgba(0,0,0,0.2); transition:0.3s ease; }
+        .back-btn:hover { background:#5f3f31; transform:translateY(-4px); }
+    </style>
+</head>
+<body>
+    <div class="product-container">
+        <div class="image-box"><img src="https://d1aq4ubbxe020v.cloudfront.net/image/product/27495/96868806_1724920562_442a916b34e60187d499413ef08ece04-500x500.png?format=png" alt="Embryolisse"/></div>
+        <h2>امبريوليس كريم الترطيب العميق - 30مل</h2>
+        <div class="brand">Embryolisse</div>
+        <div class="price">69 ريال</div>
+        <div class="rating">★★★★☆</div>
+        <div class="description">
+            كريم الترطيب العميق والمغذي الذي ينصح به أطباء الجلدية والتجميل.
+            يحتوي على مكونات طبيعية من زبدة الشيا وشمع العسل والصبار وبروتينات الصويا.
+            يعمل كبرايمر قبل المكياج لتعزيز البشرة وضمان تغطية تدوم طويلًا.
+            يرطب البشرة الجافة ليمنحها الترطيب المثالي لنعومة كالحرير.
+        </div>
+        <button>أضف إلى السلة</button>
+    </div>
+    <a href="javascript:history.back()" class="back-btn">رجوع</a>
+</body>
+</html>

@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مكياج الشفاه</title>
+
+<style>
+body{
+margin:0;
+font-family:'Segoe UI', sans-serif;
+background-color:#fdf6f0;
+/* عشان الـ navbar ثابت فوق وما يغطي العنوان */
+padding-top:78px;
+}
+
+/* ===== UNIFIED NAVBAR - سنا (CSS) ===== */
+.sana-nav{
+position:fixed;
+top:0;
+left:0;
+right:0;
+z-index:9999;
+background:#fffaf7;
+border-bottom:1px solid rgba(184,150,110,0.25);
+font-family:'Tajawal', sans-serif;
+}
+.sana-nav-inner{
+max-width:1100px;
+margin:0 auto;
+padding:14px 18px;
+display:flex;
+align-items:center;
+justify-content:space-between;
+gap:14px;
+}
+.sana-logo{
+text-decoration:none;
+color:#3d2f24;
+font-weight:800;
+font-size:22px;
+letter-spacing:0.5px;
+}
+.sana-nav-links{
+list-style:none;
+display:flex;
+gap:18px;
+align-items:center;
+margin:0;
+padding:0;
+}
+.sana-nav-links a{
+text-decoration:none;
+color:#5a4535;
+font-size:14px;
+padding:8px 10px;
+border-radius:10px;
+transition:0.25s;
+}
+.sana-nav-links a:hover{
+background:#f5e6d8;
+}
+.sana-nav-icons{
+display:flex;
+gap:12px;
+align-items:center;
+}
+.sana-nav-icons a{
+color:#5a4535;
+display:inline-flex;
+width:36px;
+height:36px;
+align-items:center;
+justify-content:center;
+border-radius:12px;
+transition:0.25s;
+text-decoration:none;
+}
+.sana-nav-icons a:hover{
+background:#f5e6d8;
+}
+.sana-nav svg{
+width:20px;
+height:20px;
+}
+
+/* Dropdown */
+.sana-dropdown{ position:relative; }
+.sana-dropdown-menu{
+position:absolute;
+top:44px;
+right:0;
+min-width:180px;
+background:#fff;
+border:1px solid rgba(184,150,110,0.25);
+border-radius:14px;
+padding:8px;
+box-shadow:0 10px 25px rgba(0,0,0,0.08);
+display:none;
+list-style:none;
+margin:0;
+z-index:99999;
+}
+.sana-dropdown:hover .sana-dropdown-menu{ display:block; }
+.sana-dropdown-menu a{
+display:block;
+padding:10px 10px;
+border-radius:10px;
+}
+
+/* Responsive */
+@media (max-width:760px){
+.sana-nav-inner{ flex-wrap:wrap; }
+.sana-nav-links{ width:100%; justify-content:center; flex-wrap:wrap; }
+}
+
+/* ===== صفحتك الأساسية ===== */
+.section-title{
+text-align:center;
+padding:40px 0 10px;
+font-size:28px;
+color:#5a4535;
+}
+
+.section-desc{
+text-align:center;
+color:#9a8878;
+margin-bottom:40px;
+}
+
+.brands{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:15px;
+margin-bottom:40px;
+}
+
+.brand-btn{
+padding:12px 25px;
+border-radius:30px;
+border:2px solid #e8cdb5;
+background-color:#f5e6d8;
+color:#5a4535;
+cursor:pointer;
+}
+
+.brand-btn:hover{
+background-color:#b8966e;
+color:white;
+}
+
+.products{
+display:flex;
+justify-content:center;
+flex-wrap:wrap;
+gap:25px;
+padding-bottom:60px;
+}
+
+.card{
+width:230px;
+background:#fffaf7;
+border-radius:15px;
+box-shadow:0 5px 15px rgba(0,0,0,0.08);
+padding:15px;
+text-align:center;
+position:relative;
+transition:0.3s;
+}
+
+.card:hover{
+transform:translateY(-6px);
+box-shadow:0 12px 25px rgba(0,0,0,0.12);
+}
+
+.card img{
+width:100%;
+height:200px;
+object-fit:cover;
+border-radius:10px;
+}
+
+.card h3{
+font-size:15px;
+color:#5a4535;
+}
+
+.price{
+color:#b8966e;
+font-weight:bold;
+margin:8px 0;
+}
+
+.add-btn{
+padding:8px 18px;
+border:none;
+border-radius:20px;
+background-color:#b8966e;
+color:white;
+cursor:pointer;
+margin-top:6px;
+}
+
+.view-btn{
+padding:8px 18px;
+border:2px solid #b8966e;
+border-radius:20px;
+background:transparent;
+color:#b8966e;
+cursor:pointer;
+margin-top:6px;
+}
+
+.view-btn:hover{
+background:#b8966e;
+color:white;
+}
+
+.fav{
+position:absolute;
+top:10px;
+left:10px;
+font-size:20px;
+color:#b8966e;
+cursor:pointer;
+}
+
+.badge{
+position:absolute;
+top:10px;
+right:10px;
+background:#e6b17a;
+color:white;
+padding:4px 10px;
+border-radius:12px;
+font-size:12px;
+}
+
+.hidden{
+display:none;
+}
+</style>
+</head>
+
+<body>
+
+<!-- UNIFIED NAVBAR - سنا -->
+<nav class="sana-nav">
+  <div class="sana-nav-inner">
+    <a href="index.html" class="sana-logo">سنا</a>
+    <ul class="sana-nav-links">
+      <li class="sana-dropdown">
+        <a href="#">الأقسام ▾</a>
+        <ul class="sana-dropdown-menu">
+          <li><a href="skincare.html">العناية بالبشرة</a></li>
+          <li><a href="hair.html">العناية بالشعر</a></li>
+          <li><a href="makeup.html">المكياج</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#why">لماذا سنا؟</a></li>
+      <li><a href="index.html#contact">تواصل معنا</a></li>
+    </ul>
+    <div class="sana-nav-icons">
+      <a href="#" title="بحث">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <a href="cart.html" title="السلة" style="position:relative;">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cartBadge" style="display:none;position:absolute;top:-6px;left:-6px;background:#b8966e;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;align-items:center;justify-content:center;font-family:Tajawal,sans-serif;font-weight:bold;">0</span>
+      </a>
+      <a href="#" title="الحساب">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<h2 class="section-title">مكياج الشفاه</h2>
+<p class="section-desc">
+اكتشفي أفضل أرواج وملمعات ومحددات الشفاه ✨
+</p>
+
+<div class="brands">
+<button class="brand-btn" onclick="filterBrand('mac')">MAC</button>
+<button class="brand-btn" onclick="filterBrand('huda')">Huda Beauty</button>
+<button class="brand-btn" onclick="filterBrand('charlotte')">Charlotte Tilbury</button>
+<button class="brand-btn" onclick="filterBrand('nars')">NARS</button>
+<button class="brand-btn" onclick="filterBrand('maybelline')">Maybelline</button>
+<button class="brand-btn" onclick="filterBrand('fenty')">Fenty Beauty</button>
+<button class="brand-btn" onclick="filterBrand('all')">الكل</button>
+</div>
+
+<!-- زر الرجوع (اخترت رجوع المكياج عشان هذه صفحة شفاه داخل المكياج) -->
+<div style="text-align:center; margin:30px auto 50px;">
+  <a href="makeup.html" style="display:inline-block;padding:10px 28px;background:#3d2f24;color:#fff;border-radius:12px;font-size:14px;font-family:Arial,sans-serif;text-decoration:none;">← العودة لقسم المكياج</a>
+</div>
+
+<div class="products">
+
+<!-- MAC -->
+<div class="card mac">
+<span class="fav">♡</span>
+<span class="badge">الأكثر مبيعًا</span>
+<img src="images/mac1.jpg">
+<h3>Matte Lipstick</h3>
+<p>لون مطفي ثابت</p>
+<div class="price">120 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card mac">
+<span class="fav">♡</span>
+<img src="images/mac2.jpg">
+<h3>Powder Kiss Lipstick</h3>
+<p>قوام مخملي ناعم</p>
+<div class="price">115 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card mac">
+<span class="fav">♡</span>
+<img src="images/mac3.jpg">
+<h3>Lip Gloss</h3>
+<p>لمعان لافت</p>
+<div class="price">95 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card mac">
+<span class="fav">♡</span>
+<img src="images/mac4.jpg">
+<h3>Lip Liner</h3>
+<p>تحديد دقيق</p>
+<div class="price">85 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<!-- HUDA -->
+<div class="card huda">
+<span class="fav">♡</span>
+<span class="badge">الأكثر مبيعًا</span>
+<img src="images/huda1.jpg">
+<h3>Matte Lipstick</h3>
+<p>ثبات طويل</p>
+<div class="price">110 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card huda">
+<span class="fav">♡</span>
+<img src="images/huda2.jpg">
+<h3>Power Bullet Lipstick</h3>
+<p>لون غني</p>
+<div class="price">105 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card huda">
+<span class="fav">♡</span>
+<img src="images/huda3.jpg">
+<h3>Silk Gloss</h3>
+<p>لمعة ناعمة</p>
+<div class="price">90 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card huda">
+<span class="fav">♡</span>
+<img src="images/huda4.jpg">
+<h3>Lip Contour</h3>
+<p>تحديد احترافي</p>
+<div class="price">80 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<!-- FENTY -->
+<div class="card fenty">
+<span class="fav">♡</span>
+<span class="badge">الأكثر مبيعًا</span>
+<img src="images/fenty1.jpg">
+<h3>Icon Lipstick</h3>
+<p>لون فاخر</p>
+<div class="price">115 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card fenty">
+<span class="fav">♡</span>
+<img src="images/fenty2.jpg">
+<h3>Stunna Lip Paint</h3>
+<p>سائل مطفي</p>
+<div class="price">120 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card fenty">
+<span class="fav">♡</span>
+<img src="images/fenty3.jpg">
+<h3>Gloss Bomb</h3>
+<p>لمعان قوي</p>
+<div class="price">95 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card fenty">
+<span class="fav">♡</span>
+<img src="images/fenty4.jpg">
+<h3>Lip Liner</h3>
+<p>تحديد ناعم</p>
+<div class="price">85 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<!-- MAYBELLINE -->
+<div class="card maybelline">
+<span class="fav">♡</span>
+<span class="badge">الأكثر مبيعًا</span>
+<img src="images/may1.jpg">
+<h3>SuperStay Matte Ink</h3>
+<p>ثبات لساعات</p>
+<div class="price">60 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card maybelline">
+<span class="fav">♡</span>
+<img src="images/may2.jpg">
+<h3>Vinyl Ink</h3>
+<p>لمعة قوية</p>
+<div class="price">55 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card maybelline">
+<span class="fav">♡</span>
+<img src="images/may3.jpg">
+<h3>Lifter Gloss</h3>
+<p>ترطيب ولمعان</p>
+<div class="price">50 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card maybelline">
+<span class="fav">♡</span>
+<img src="images/may4.jpg">
+<h3>Color Sensational Liner</h3>
+<p>تحديد دقيق</p>
+<div class="price">40 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<!-- NARS -->
+<div class="card nars">
+<span class="fav">♡</span>
+<span class="badge">الأكثر مبيعًا</span>
+<img src="images/nars1.jpg">
+<h3>Velvet Matte Lipstick</h3>
+<p>مخملي مطفي</p>
+<div class="price">130 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card nars">
+<span class="fav">♡</span>
+<img src="images/nars2.jpg">
+<h3>Air Matte Lipstick</h3>
+<p>خفيف مطفي</p>
+<div class="price">125 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card nars">
+<span class="fav">♡</span>
+<img src="images/nars3.jpg">
+<h3>Lip Gloss</h3>
+<p>لمعة ناعمة</p>
+<div class="price">110 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card nars">
+<span class="fav">♡</span>
+<img src="images/nars4.jpg">
+<h3>Lip Liner</h3>
+<p>تحديد واضح</p>
+<div class="price">90 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<!-- CHARLOTTE -->
+<div class="card charlotte">
+<span class="fav">♡</span>
+<span class="badge">الأكثر مبيعًا</span>
+<img src="images/char1.jpg">
+<h3>Matte Revolution Lipstick</h3>
+<p>مطفي فاخر</p>
+<div class="price">150 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card charlotte">
+<span class="fav">♡</span>
+<img src="images/char2.jpg">
+<h3>K.I.S.S.I.N.G Lipstick</h3>
+<p>لون أنيق</p>
+<div class="price">145 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card charlotte">
+<span class="fav">♡</span>
+<img src="images/char3.jpg">
+<h3>Collagen Lip Gloss</h3>
+<p>امتلاء ولمعان</p>
+<div class="price">130 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+<div class="card charlotte">
+<span class="fav">♡</span>
+<img src="images/char4.jpg">
+<h3>Lip Cheat Liner</h3>
+<p>تحديد احترافي</p>
+<div class="price">100 ر.س</div>
+<button class="add-btn">أضف للسلة</button>
+<button class="view-btn">عرض سريع</button>
+</div>
+
+</div>
+
+<script>
+function filterBrand(brand){
+let cards=document.querySelectorAll(".card");
+cards.forEach(card=>{
+card.classList.add("hidden");
+if(brand==="all"||card.classList.contains(brand)){
+card.classList.remove("hidden");
+}
+});
+}
+</script>
+
+</body>
+</html>

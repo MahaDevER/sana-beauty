@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>تفاصيل المنتج - سنا</title>
+    <style>
+        body {
+            margin: 0;
+            font-family: "Cairo", sans-serif;
+            background: linear-gradient(to bottom, #e9ded5, #d8c6b8);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 40px 20px;
+        }
+        .product-container {
+            background: #f3ebe5;
+            width: 420px;
+            border-radius: 30px;
+            padding: 30px 20px;
+            text-align: center;
+            box-shadow: 0 15px 40px rgba(0,0,0,0.08);
+        }
+        .image-box {
+            width: 100%; height: 250px;
+            border: 3px solid #b89c8a;
+            border-radius: 22px;
+            margin-bottom: 20px;
+            display: flex; align-items: center; justify-content: center;
+            overflow: hidden; background: #fff;
+            transition: 0.4s ease;
+        }
+        .image-box:hover { border-color: #8c6a58; }
+        .image-box img { width: 75%; height: 75%; object-fit: contain; transition: 0.4s ease; }
+        .image-box:hover img { transform: scale(1.08); }
+        h2 { font-size: 22px; color: #5e463a; margin-bottom: 10px; }
+        .brand { color: #8c7b70; font-size: 14px; margin-bottom: 10px; }
+        .price { font-size: 22px; font-weight: bold; color: #000; margin-bottom: 15px; }
+        .rating { margin-bottom: 15px; font-size: 18px; color: #f4b400; }
+        .description { font-size: 14px; color: #6e5c52; line-height: 1.8; margin-bottom: 25px; }
+        .add-btn {
+            background: #8d6e63; color: white; border: none;
+            padding: 14px 30px; border-radius: 25px;
+            font-size: 16px; cursor: pointer; transition: 0.3s;
+            font-family: "Cairo", sans-serif;
+        }
+        .add-btn:hover { background: #6d4c41; }
+        .back-btn {
+            position: fixed; bottom: 30px; right: 30px;
+            background: #7a5746; color: #fff;
+            padding: 15px 35px; border-radius: 18px;
+            text-decoration: none; font-weight: 700;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+            transition: 0.3s ease; font-family: "Cairo", sans-serif;
+        }
+        .back-btn:hover { background: #5f3f31; transform: translateY(-4px); }
+    </style>
+</head>
+<body>
+    <div class="product-container">
+        <div class="image-box"><img id="p-img" src="" alt=""/></div>
+        <h2 id="p-name"></h2>
+        <div class="brand" id="p-brand"></div>
+        <div class="price" id="p-price"></div>
+        <div class="rating" id="p-rating"></div>
+        <div class="description" id="p-desc"></div>
+        <button class="add-btn">أضف إلى السلة</button>
+    </div>
+    <a href="javascript:history.back()" class="back-btn">← رجوع</a>
+
+    <script>
+        const p = JSON.parse(sessionStorage.getItem('selectedProduct') || '{}');
+        document.getElementById('p-img').src   = p.img   || '';
+        document.getElementById('p-img').alt   = p.name  || '';
+        document.getElementById('p-name').textContent  = p.name  || '';
+        document.getElementById('p-brand').textContent = p.brand || '';
+        document.getElementById('p-price').textContent = p.price || '';
+        document.getElementById('p-rating').textContent = p.rating || '★★★★☆';
+        document.getElementById('p-desc').textContent  = p.desc  || '';
+    </script>
+</body>
+</html>

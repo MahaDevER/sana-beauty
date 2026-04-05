@@ -1,0 +1,486 @@
+<!DOCTYPE html>
+<html lang="ar">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>العناية بالبشرة - سنا</title>
+<style>
+body {
+    margin: 0;
+    font-family: 'Tahoma', sans-serif;
+    background-color: #fdf6f0;
+    direction: rtl;
+    text-align: center;
+}
+.banner {
+    background-color: #f5e6d8;
+    padding: 80px 20px;
+}
+.banner h1 {
+    color: #5a4535;
+    font-size: 34px;
+}
+.intro {
+    padding: 40px 30px;
+    color: #9a8878;
+    font-size: 16px;
+    max-width: 600px;
+    margin: auto;
+}
+.main-options {
+    display: flex;
+    justify-content: center;
+    gap: 25px;
+    padding: 40px 20px;
+    flex-wrap: wrap;
+}
+.option-card {
+    background-color: #fffaf7;
+    width: 240px;
+    padding: 40px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.05);
+    transition: 0.3s;
+}
+.option-card:hover { transform: translateY(-6px); }
+.option-card h2 { color: #5a4535; font-size: 18px; }
+.circle {
+    width: 70px;
+    height: 70px;
+    background-color: #fdf6f0;
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 15px;
+    font-size: 26px;
+    color: #b8966e;
+}
+.circle img { width: 45px; height: 45px; }
+.back-home {
+    display: inline-block;
+    margin: 30px auto;
+    padding: 12px 28px;
+    background: #3d2f24;
+    color: #fff;
+    border-radius: 12px;
+    text-decoration: none;
+    font-size: 14px;
+    transition: 0.3s;
+}
+.back-home:hover { background: #b8966e; }
+
+/* Unified Back Button */
+.sana-back-btn, .back-btn, .back-home, .back-section button, a.back-button {
+  display: inline-block !important;
+  padding: 10px 28px !important;
+  background: #3d2f24 !important;
+  color: #fff !important;
+  border-radius: 12px !important;
+  text-decoration: none !important;
+  font-size: 14px !important;
+  font-family: 'Tajawal', sans-serif !important;
+  border: none !important;
+  cursor: pointer !important;
+  transition: background 0.3s !important;
+  margin: 20px auto !important;
+}
+.sana-back-btn:hover, .back-btn:hover, .back-home:hover, .back-section button:hover, a.back-button:hover {
+  background: #b8966e !important;
+  color: #fff !important;
+}
+/* Fix link colors - override browser defaults */
+.sana-nav a, .sana-nav-links a, .sana-dropdown-menu a, .sana-nav-icons a {
+  color: #5a4535 !important;
+  text-decoration: none !important;
+}
+.sana-logo { color: #b8966e !important; }
+
+
+/* ══ ACCOUNT DROPDOWN ══ */
+.account-dropdown { position:relative; }
+.account-dropdown-menu {
+  display:none;
+  position:absolute;
+  top:calc(100% + 10px);
+  right:0;
+  left:auto;
+  transform:none;
+  background:#fffaf7;
+  border:1px solid rgba(184,150,110,0.2);
+  border-radius:14px;
+  padding:8px;
+  box-shadow:0 12px 35px rgba(61,47,36,0.12);
+  z-index:99999;
+  width:170px;
+}
+.account-dropdown.open .account-dropdown-menu { display:block; }
+.acc-header { padding:10px 12px 8px; border-bottom:1px solid rgba(184,150,110,0.15); margin-bottom:6px; text-align:center; }
+.acc-name { font-size:14px; font-weight:800; color:#3d2f24; }
+.acc-email { font-size:11px; color:#9a8878; margin-top:2px; }
+.acc-edit-btn { display:inline-block; margin-top:6px; font-size:11px; color:#b8966e; background:#f5e6d8; border:none; border-radius:20px; padding:3px 10px; cursor:pointer; font-family:'Tajawal',sans-serif; }
+.acc-item { display:block; padding:10px 20px; border-radius:8px; color:#5a4535; font-size:14px; font-family:'Tajawal',sans-serif; cursor:pointer; transition:background 0.2s; text-decoration:none; background:none; border:none; width:100%; text-align:center; white-space:nowrap; box-sizing:border-box; }
+.acc-item:hover { background:#f5e6d8; color:#b8966e; }
+.acc-item.logout { color:#c0392b; border-top:1px solid rgba(184,150,110,0.15); margin-top:4px; padding-top:10px; }
+.acc-item.logout:hover { background:#fff5f5; }
+.acc-badge { background:#b8966e; color:#fff; font-size:10px; padding:1px 6px; border-radius:20px; margin-right:4px; }
+.acc-panel { display:none; }
+.acc-panel.active { display:block; }
+.acc-panel-title { font-size:12px; font-weight:700; color:#3d2f24; margin-bottom:8px; cursor:pointer; text-align:center; padding:6px; }
+.order-row { background:#fdf6f0; border-radius:8px; padding:8px 10px; margin-bottom:5px; font-size:12px; display:flex; justify-content:space-between; }
+.order-row-name { color:#3d2f24; font-weight:600; }
+.order-row-price { color:#b8966e; font-weight:700; }
+.notif-row { padding:6px 8px; border-bottom:1px solid rgba(184,150,110,0.08); font-size:12px; color:#5a4535; text-align:right; }
+.notif-row:last-child { border:none; }
+.empty-msg { text-align:center; color:#9a8878; font-size:12px; padding:12px 0; }
+.edit-modal { display:none; position:fixed; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.5); z-index:999999; justify-content:center; align-items:center; }
+.edit-modal.open { display:flex; }
+.edit-box { background:#fffaf7; border-radius:20px; padding:28px; width:90%; max-width:380px; text-align:right; direction:rtl; }
+.edit-box h3 { font-size:18px; font-weight:800; color:#3d2f24; margin-bottom:20px; }
+.edit-field { margin-bottom:14px; }
+.edit-field label { display:block; font-size:12px; color:#9a8878; margin-bottom:6px; font-weight:600; }
+.edit-field input { width:100%; padding:10px 14px; border:1.5px solid #e8cdb5; border-radius:10px; font-family:'Tajawal',sans-serif; font-size:14px; outline:none; box-sizing:border-box; }
+.edit-field input:focus { border-color:#b8966e; }
+.edit-actions { display:flex; gap:10px; margin-top:18px; }
+.edit-save { flex:1; background:#3d2f24; color:#fff; border:none; padding:12px; border-radius:10px; font-family:'Tajawal',sans-serif; font-size:14px; font-weight:700; cursor:pointer; }
+.edit-save:hover { background:#b8966e; }
+.edit-cancel { flex:1; background:#f5e6d8; color:#5a4535; border:none; padding:12px; border-radius:10px; font-family:'Tajawal',sans-serif; font-size:14px; cursor:pointer; }
+
+/* Panels inside dropdown */
+.acc-panel { display:none; padding:4px; }
+.acc-panel.active { display:block; }
+.acc-panel-title { font-size:13px; font-weight:700; color:#3d2f24; margin-bottom:10px; display:flex; align-items:center; gap:6px; cursor:pointer; justify-content:flex-end; }
+.acc-panel-title svg { width:14px; height:14px; stroke:#b8966e; fill:none; }
+.order-row { background:#fdf6f0; border-radius:10px; padding:10px 12px; margin-bottom:6px; display:flex; justify-content:space-between; align-items:center; font-size:13px; }
+.order-row-name { color:#3d2f24; font-weight:600; }
+.order-row-price { color:#b8966e; font-weight:700; }
+.notif-row { padding:8px 0; border-bottom:1px solid rgba(184,150,110,0.08); display:flex; gap:8px; font-size:13px; justify-content:flex-end; }
+.notif-row:last-child { border:none; }
+.ndot { width:8px; height:8px; border-radius:50%; background:#b8966e; flex-shrink:0; margin-top:4px; }
+.ndot.read { background:#e8cdb5; }
+.empty-msg { text-align:center; color:#9a8878; font-size:13px; padding:16px 0; }
+
+</style>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Tajawal:wght@300;400;500;700&display=swap" rel="stylesheet">
+<style>
+/* ══ SANA UNIFIED NAVBAR ══ */
+.sana-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 999;
+  background: rgba(253,246,240,0.95);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid rgba(184,150,110,0.15);
+  box-shadow: 0 2px 20px rgba(61,47,36,0.06);
+}
+.sana-nav-inner {
+  max-width: 1100px;
+  margin: 0 auto;
+  padding: 0 24px;
+  height: 64px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+.sana-logo {
+  font-family: 'Tajawal', sans-serif;
+  font-weight: 700;
+  font-size: 26px;
+  color: #b8966e;
+  text-decoration: none;
+  letter-spacing: -0.01em;
+}
+.sana-nav-links {
+  list-style: none;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  margin: 0; padding: 0;
+}
+.sana-nav-links > li > a {
+  text-decoration: none;
+  color: #5a4535;
+  font-size: 15px;
+  font-family: 'Tajawal', sans-serif;
+  padding: 8px 14px;
+  border-radius: 8px;
+  transition: background 0.2s, color 0.2s;
+  display: block;
+}
+.sana-nav-links > li > a:hover { background: #f5e6d8; color: #b8966e; }
+
+/* Dropdown */
+.sana-dropdown { position: relative; }
+.sana-dropdown-menu {
+  display: none;
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  background: #fffaf7;
+  border: 1px solid rgba(184,150,110,0.2);
+  border-radius: 12px;
+  box-shadow: 0 8px 30px rgba(61,47,36,0.1);
+  padding: 8px;
+  list-style: none;
+  min-width: 160px;
+  z-index: 100;
+}
+.sana-dropdown:hover .sana-dropdown-menu { display: block; }
+.sana-dropdown-menu li a {
+  display: block;
+  padding: 10px 14px;
+  text-decoration: none;
+  color: #5a4535;
+  font-size: 14px;
+  font-family: 'Tajawal', sans-serif;
+  border-radius: 8px;
+  transition: background 0.2s;
+}
+.sana-dropdown-menu li a:hover { background: #f5e6d8; color: #b8966e; }
+
+/* Icons */
+.sana-nav-icons {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+.sana-nav-icons a {
+  width: 38px; height: 38px;
+  display: flex; align-items: center; justify-content: center;
+  border-radius: 10px;
+  color: #5a4535;
+  transition: background 0.2s, color 0.2s;
+}
+.sana-nav-icons a:hover { background: #f5e6d8; color: #b8966e; }
+.sana-nav-icons svg { width: 20px; height: 20px; }
+
+/* Unified Product Card */
+.sana-product-card {
+  background: #fff;
+  border-radius: 18px;
+  padding: 16px;
+  text-align: center;
+  box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+  transition: transform 0.3s;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 8px;
+}
+.sana-product-card:hover { transform: translateY(-5px); }
+.sana-product-card .p-img-frame {
+  width: 140px; height: 140px;
+  border: 3px solid #e8cdb5;
+  border-radius: 14px;
+  display: flex; align-items: center; justify-content: center;
+  overflow: hidden; background: #fdf6f0;
+}
+.sana-product-card .p-img-frame img { width: 85%; height: 85%; object-fit: contain; }
+.sana-product-card .p-name { font-size: 14px; font-weight: bold; color: #5a4535; margin: 4px 0; }
+.sana-product-card .p-brand { font-size: 12px; color: #b8966e; }
+.sana-product-card .p-price { font-size: 16px; font-weight: bold; color: #3d2f24; }
+.sana-product-card .p-btns { display: flex; gap: 8px; margin-top: 6px; flex-wrap: wrap; justify-content: center; }
+.sana-product-card .btn-cart {
+  background: #b8966e; color: white; border: none;
+  padding: 8px 14px; border-radius: 20px; font-size: 13px;
+  cursor: pointer; font-family: 'Tajawal', sans-serif; transition: 0.3s;
+}
+.sana-product-card .btn-cart:hover { background: #9a7a57; }
+.sana-product-card .btn-detail {
+  background: transparent; color: #b8966e;
+  border: 1.5px solid #b8966e;
+  padding: 8px 14px; border-radius: 20px; font-size: 13px;
+  cursor: pointer; font-family: 'Tajawal', sans-serif; transition: 0.3s;
+}
+.sana-product-card .btn-detail:hover { background: #f5e6d8; }
+
+/* Unified Back Button */
+.sana-back-btn {
+  display: inline-block;
+  margin: 20px auto 40px;
+  padding: 12px 28px;
+  background: #3d2f24;
+  color: #fff;
+  border-radius: 12px;
+  text-decoration: none;
+  font-size: 14px;
+  font-family: 'Tajawal', sans-serif;
+  transition: 0.3s;
+}
+.sana-back-btn:hover { background: #b8966e; }
+
+/* Page top padding for fixed nav */
+.page-body { padding-top: 64px; }
+
+</style>
+</head>
+<body>
+<!-- UNIFIED NAVBAR - سنا -->
+<nav class="sana-nav">
+    <div class="sana-nav-inner">
+    <!-- يمين: لوقو + حساب -->
+    <div style="display:flex;align-items:center;gap:6px;">
+      <a href="index.html" class="sana-logo"><img src="logo.png" alt="سنا" style="height:42px;width:42px;object-fit:cover;border-radius:50%;display:block;"/></a>
+      <div class="account-dropdown" id="accountDropdown">
+        <a href="#" onclick="toggleAccount(event)" style="width:36px;height:36px;display:flex;align-items:center;justify-content:center;border-radius:10px;color:#5a4535;transition:0.2s;text-decoration:none;" onmouseover="this.style.background='#f5e6d8'" onmouseout="this.style.background='none'">
+          <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor" style="width:20px;height:20px;"><path d="M20 21v-2a4 4 0 0 0-4-4H8a4 4 0 0 0-4 4v2"/><circle cx="12" cy="7" r="4"/></svg>
+        </a>
+        <div class="account-dropdown-menu" id="accountMenu">
+          <div id="guestMenu">
+            <a href="login.html" class="acc-item">تسجيل الدخول</a>
+            <a href="register.html" class="acc-item">إنشاء حساب</a>
+          </div>
+          <div id="userMenu" style="display:none;">
+            <div class="acc-header">
+              <div class="acc-name" id="dropName">—</div>
+              <div class="acc-email" id="dropEmail">—</div>
+              <button class="acc-edit-btn" onclick="openEditModal()">✏️ تحرير</button>
+            </div>
+            <div id="mainPanel" class="acc-panel active">
+              <a class="acc-item" onclick="showPanel('ordersPanel')">طلباتي</a>
+              <a class="acc-item" onclick="showPanel('notifPanel')">التنبيهات <span class="acc-badge">3</span></a>
+              <button class="acc-item logout" onclick="doLogout()">تسجيل الخروج</button>
+            </div>
+            <div id="ordersPanel" class="acc-panel">
+              <div class="acc-panel-title" onclick="showPanel('mainPanel')">&#8594; طلباتي</div>
+              <div id="dropOrders"></div>
+            </div>
+            <div id="notifPanel" class="acc-panel">
+              <div class="acc-panel-title" onclick="showPanel('mainPanel')">&#8594; التنبيهات</div>
+              <div id="dropNotifs"></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <!-- وسط: روابط -->
+    <ul class="sana-nav-links">
+      <li class="sana-dropdown">
+        <a href="#">الأقسام ▾</a>
+        <ul class="sana-dropdown-menu">
+          <li><a href="skincare.html">العناية بالبشرة</a></li>
+          <li><a href="hair.html">العناية بالشعر</a></li>
+          <li><a href="makeup.html">المكياج</a></li>
+        </ul>
+      </li>
+      <li><a href="index.html#why">لماذا سنا؟</a></li>
+      <li><a href="index.html#contact">تواصل معنا</a></li>
+    </ul>
+    <!-- يسار: سلة + بحث -->
+    <div class="sana-nav-icons">
+      <a href="#" title="بحث">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.35-4.35"/></svg>
+      </a>
+      <a href="cart.html" title="السلة" style="position:relative;">
+        <svg viewBox="0 0 24 24" stroke-width="1.8" fill="none" stroke="currentColor"><path d="M6 2 3 6v14a2 2 0 0 0 2 2h14a2 2 0 0 0 2-2V6l-3-4z"/><line x1="3" y1="6" x2="21" y2="6"/><path d="M16 10a4 4 0 0 1-8 0"/></svg>
+        <span id="cartBadge" style="display:none;position:absolute;top:-6px;left:-6px;background:#b8966e;color:#fff;width:18px;height:18px;border-radius:50%;font-size:11px;align-items:center;justify-content:center;font-family:Tajawal,sans-serif;font-weight:bold;">0</span>
+      </a>
+    </div>
+  </div>
+</nav>
+
+<script src="cart-system.js"></script>
+
+<section class="banner">
+    <h1>العناية بالبشرة</h1>
+</section>
+
+<section class="intro">
+    <p>اكتشفِ أفضل المنتجات والنصائح لبشرة صحية ومشرقة.
+    اختاري طريقتك في التسوق حسب نوع بشرتك أو روتينك اليومي.</p>
+</section>
+
+<section class="main-options">
+    <a href="skin-types.html" class="option-card">
+        <div class="circle">💧</div>
+        <h2>نوع بشرتك</h2>
+    </a>
+    <a href="routine.html" class="option-card">
+        <div class="circle">🌙</div>
+        <h2>روتينك</h2>
+    </a>
+</section>
+
+
+
+
+<div style="text-align:center;margin:20px auto 40px;"><a href="index.html" class="sana-back-btn">← العودة للرئيسية</a></div>
+<script>
+// ══ ACCOUNT DROPDOWN ══
+function toggleAccount(e){
+  e.preventDefault();
+  e.stopPropagation();
+  document.getElementById('accountDropdown').classList.toggle('open');
+}
+document.addEventListener('click', function(e){
+  const d = document.getElementById('accountDropdown');
+  if(d && !d.contains(e.target)) d.classList.remove('open');
+  const em = document.getElementById('editModal');
+  if(em && em.classList.contains('open') && !em.querySelector('.edit-box').contains(e.target)) em.classList.remove('open');
+});
+function showPanel(id){
+  document.querySelectorAll('.acc-panel').forEach(p=>p.classList.remove('active'));
+  document.getElementById(id).classList.add('active');
+}
+function doLogout(){
+  localStorage.removeItem('sana_loggedIn');
+  window.location.reload();
+}
+function openEditModal(){
+  const user = JSON.parse(localStorage.getItem('sana_loggedIn')||'null');
+  if(!user) return;
+  document.getElementById('editName').value = user.name;
+  document.getElementById('editEmail').value = user.email;
+  document.getElementById('editModal').classList.add('open');
+  document.getElementById('accountDropdown').classList.remove('open');
+}
+function saveEdit(){
+  const user = JSON.parse(localStorage.getItem('sana_loggedIn')||'null');
+  if(!user) return;
+  const newName = document.getElementById('editName').value.trim();
+  const newEmail = document.getElementById('editEmail').value.trim();
+  if(!newName || !newEmail){ alert('يرجى تعبئة جميع الحقول'); return; }
+  user.name = newName;
+  user.email = newEmail;
+  localStorage.setItem('sana_loggedIn', JSON.stringify(user));
+  // تحديث في قائمة المستخدمين
+  const users = JSON.parse(localStorage.getItem('sana_users')||'[]');
+  const idx = users.findIndex(u=>u.email===user.email);
+  if(idx>-1){ users[idx]=user; localStorage.setItem('sana_users',JSON.stringify(users)); }
+  document.getElementById('editModal').classList.remove('open');
+  loadAccountDrop();
+}
+function loadAccountDrop(){
+  const user = JSON.parse(localStorage.getItem('sana_loggedIn')||'null');
+  if(user){
+    document.getElementById('guestMenu').style.display='none';
+    document.getElementById('userMenu').style.display='block';
+    document.getElementById('dropName').textContent = user.name;
+    document.getElementById('dropEmail').textContent = user.email;
+    const orders = JSON.parse(localStorage.getItem('sana_orders')||'[]');
+    const el = document.getElementById('dropOrders');
+    if(el){
+      if(orders.length===0){
+        el.innerHTML='<div class="empty-msg">لا توجد طلبات بعد 🛍</div>';
+      } else {
+        const statusIcon = ['🟡','🔵','🟢'];
+        const statusText = ['قيد المعالجة','تم الشحن','تم التوصيل'];
+        el.innerHTML = orders.slice(0,3).map((o,i)=>`
+          <div class="order-row" style="flex-direction:column;align-items:flex-start;gap:4px;">
+            <div style="display:flex;justify-content:space-between;width:100%;">
+              <div class="order-row-name">${o.name}</div>
+              <div class="order-row-price">${o.total} ريال</div>
+            </div>
+            <div style="font-size:11px;color:#9a8878;">${o.date} &nbsp;|&nbsp; ✦ قيد المعالجة</div>
+          </div>`).join('');
+      }
+    }
+  }
+}
+document.addEventListener('DOMContentLoaded', loadAccountDrop);
+</script>
+</body>
+</html>
